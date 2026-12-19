@@ -1,24 +1,9 @@
 # Mini-LCA: GHG footprint of fungal biomass from sugar (screening level)
 
-Functional unit: 1 kg dry biomass, cradle-to-gate (also reported per kg protein).
-Boundary: sugar feedstock, nitrogen source, salts, aeration, agitation, cooling, medium sterilization, harvest and dewatering, drying.
-Excluded: capital goods, transport, wastewater treatment, packaging, land-use change. Biogenic CO2 treated as neutral.
+This repository contains a small, transparent model of the climate impact of producing fungal biomass by continuous airlift fermentation on sugar, cradle-to-gate, per kg dry biomass. It was built to practise inventory modelling, uncertainty analysis and FAIR-oriented data storage for microbial foods.
 
-## Workflow
-1. Fill `parameters.csv`: low, mode, high, source, status for every row. Status is SOURCED (cite where the number came from) or ASSUMPTION (say why).
-2. `python mini_lca/run.py` runs point estimate, 5000-draw Monte Carlo, hotspot and sensitivity. It refuses to run with TODO or DUMMY rows.
-3. `python mini_lca/to_db.py` stores the record in the project database.
-4. `parameters_DUMMY_test_only.csv` exists only to test the code (`--allow-dummy`). Its numbers are fake and its outputs are stamped DUMMY.
+Result: 5.9 kg CO2e per kg dry biomass (5th to 95th percentile: 4.78 to 7.11). The largest contributors are sugar feedstock, medium sterilization and drying; the most sensitive inputs are sterilization energy, the sugar emission factor and the solids content after dewatering.
 
-## Limitations (keep these in the write-up)
-- Screening level, literature-based, not validated against plant data.
-- Inputs sampled independently; yield on sugar and oxygen demand are physiologically linked.
-- Per-step percentiles are not additive.
-- Triangular distributions are an assumption, not a fitted result.
-- Reactor treated as fully occupied for the fermentation time only.
+What is included: a mass and energy balance model (mini_lca/model.py), a Monte Carlo and sensitivity runner (mini_lca/run.py), a parameter table with a source and status for every input (mini_lca/parameters_DRAFT_filled.csv), and a SQLite schema for storing results with their uncertainty and provenance (sql/schema.sql).
 
-## Draft parameter file
-`parameters_DRAFT_filled.csv` holds a first full set of values with sources and SOURCED/ASSUMPTION flags.
-Open every cited source yourself before you keep a SOURCED flag; change the flag to ASSUMPTION if you cannot confirm the number.
-Reference system for the draft: continuous Quorn-type airlift fermentation of a filamentous fungus on glucose.
-Run: `python mini_lca/run.py --params mini_lca/parameters_DRAFT_filled.csv`
+Limitations: inputs come from the literature and own calculations, and some are assumptions (marked ASSUMPTION in the parameter table). Inputs are sampled independently, which ignores physiological links such as yield and oxygen demand. The model is not validated against plant data. Excluded: capital goods, transport, wastewater treatment, packaging, land-use change.

@@ -1,23 +1,24 @@
-# Food impact database (screening level)
+# Mini-LCA: GHG footprint of fungal biomass from sugar (screening level)
 
-Small, FAIR-oriented database linking nutrition records to life-cycle assessment (LCA) records, with ML-assisted linking and gap-filling, plus one microbial food record.
+Functional unit: 1 kg dry biomass, cradle-to-gate (also reported per kg protein).
+Boundary: sugar feedstock, nitrogen source, salts, aeration, agitation, cooling, medium sterilization, harvest and dewatering, drying.
+Excluded: capital goods, transport, wastewater treatment, packaging, land-use change. Biogenic CO2 treated as neutral.
 
-Status: work in progress. Screening-level, small-scale, literature and open-data based.
+## Workflow
+1. Fill `parameters.csv`: low, mode, high, source, status for every row. Status is SOURCED (cite where the number came from) or ASSUMPTION (say why).
+2. `python mini_lca/run.py` runs point estimate, 5000-draw Monte Carlo, hotspot and sensitivity. It refuses to run with TODO or DUMMY rows.
+3. `python mini_lca/to_db.py` stores the record in the project database.
+4. `parameters_DUMMY_test_only.csv` exists only to test the code (`--allow-dummy`). Its numbers are fake and its outputs are stamped DUMMY.
 
-## Layout
-- `sql/schema.sql`: database schema (source, food, nutrition, lca_record, impact, link)
-- `src/init_db.py`: creates the empty SQLite database
-- `sources.md`: source log (licence, version, boundary, functional unit)
-- `data/raw/`: downloaded source files (not edited)
-- `data/processed/`: database and cleaned tables
-- `notebooks/`: linking evaluation, gap-filling
-- `mini_lca/`: screening-level GHG model of fungal biomass (Monte Carlo, hotspot, sensitivity); see `mini_lca/README.md`
+## Limitations (keep these in the write-up)
+- Screening level, literature-based, not validated against plant data.
+- Inputs sampled independently; yield on sugar and oxygen demand are physiologically linked.
+- Per-step percentiles are not additive.
+- Triangular distributions are an assumption, not a fitted result.
+- Reactor treated as fully occupied for the fermentation time only.
 
-## Quick start
-```
-pip install -r requirements.txt
-python src/init_db.py
-```
-
-## Limitations
-To be completed as the work proceeds.
+## Draft parameter file
+`parameters_DRAFT_filled.csv` holds a first full set of values with sources and SOURCED/ASSUMPTION flags.
+Open every cited source yourself before you keep a SOURCED flag; change the flag to ASSUMPTION if you cannot confirm the number.
+Reference system for the draft: continuous Quorn-type airlift fermentation of a filamentous fungus on glucose.
+Run: `python mini_lca/run.py --params mini_lca/parameters_DRAFT_filled.csv`

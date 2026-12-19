@@ -1,0 +1,24 @@
+name,description,unit,low,mode,high,source,status
+yield_xs,Biomass yield on sugar,kg dry biomass / kg sugar,0.4,0.5,0.6,"DUMMY test value, not real",DUMMY
+n_fraction,Nitrogen content of dry biomass,kg N / kg dry biomass,0.06,0.07,0.08,"DUMMY test value, not real",DUMMY
+salts_kg_per_kg,Salts and trace nutrients,kg / kg dry biomass,0.05,0.1,0.15,"DUMMY test value, not real",DUMMY
+y_xo,Oxygen demand,kg O2 / kg dry biomass,0.8,1.0,1.2,"DUMMY test value, not real",DUMMY
+o2_utilization,Fraction of supplied oxygen consumed,fraction,0.15,0.2,0.25,"DUMMY test value, not real",DUMMY
+air_compression_kwh_per_kg,Electricity for air compression,kWh / kg air,0.02,0.03,0.04,"DUMMY test value, not real",DUMMY
+titer_kg_per_m3,Final dry biomass concentration,kg dry biomass / m3 broth,20,30,40,"DUMMY test value, not real",DUMMY
+fermentation_time_h,Fermentation time,h,40,50,60,"DUMMY test value, not real",DUMMY
+power_per_volume_kw_per_m3,Agitation power input,kW / m3,1,2,3,"DUMMY test value, not real",DUMMY
+sterilization_mj_per_m3,Steam energy for sterilizing medium,MJ / m3 medium,200,300,400,"DUMMY test value, not real",DUMMY
+heat_mj_per_kg_o2,Metabolic heat per kg oxygen consumed,MJ / kg O2,10,12,14,"DUMMY test value, not real",DUMMY
+cooling_cop,Coefficient of performance of cooling,dimensionless,3,4,5,"DUMMY test value, not real",DUMMY
+dewatering_kwh_per_m3,Electricity for harvest and dewatering,kWh / m3 broth,1,2,3,"DUMMY test value, not real",DUMMY
+solids_after_dewatering,Dry matter fraction after dewatering,kg dry / kg wet,0.15,0.2,0.25,"DUMMY test value, not real",DUMMY
+final_dryness,Dry matter fraction of dried product,kg dry / kg product,0.9,0.93,0.96,"DUMMY test value, not real",DUMMY
+drying_mj_per_kg_water,Fuel energy per kg water evaporated,MJ / kg water,3,4,5,"DUMMY test value, not real",DUMMY
+protein_fraction,Protein content of dry biomass,kg protein / kg dry biomass,0.4,0.45,0.5,"DUMMY test value, not real",DUMMY
+boiler_efficiency,Steam boiler efficiency,fraction,0.8,0.85,0.9,"DUMMY test value, not real",DUMMY
+ef_electricity,Emission factor electricity,kg CO2e / kWh,0.2,0.3,0.4,"DUMMY test value, not real",DUMMY
+ef_fuel,Emission factor fuel (per MJ fuel energy),kg CO2e / MJ,0.05,0.06,0.07,"DUMMY test value, not real",DUMMY
+ef_sugar,Emission factor sugar,kg CO2e / kg,0.5,0.8,1.1,"DUMMY test value, not real",DUMMY
+ef_nh3,Emission factor ammonia as N source,kg CO2e / kg NH3,1.5,2.0,2.5,"DUMMY test value, not real",DUMMY
+ef_salts,Emission factor salts and nutrients,kg CO2e / kg,0.5,1.0,1.5,"DUMMY test value, not real",DUMMY

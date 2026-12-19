@@ -1,0 +1,24 @@
+name,description,unit,low,mode,high,source,status
+yield_xs,Biomass yield on sugar,kg dry biomass / kg sugar,,,,,TODO
+n_fraction,Nitrogen content of dry biomass,kg N / kg dry biomass,,,,,TODO
+salts_kg_per_kg,Salts and trace nutrients,kg / kg dry biomass,,,,,TODO
+y_xo,Oxygen demand,kg O2 / kg dry biomass,,,,,TODO
+o2_utilization,Fraction of supplied oxygen consumed,fraction,,,,,TODO
+air_compression_kwh_per_kg,Electricity for air compression,kWh / kg air,,,,,TODO
+titer_kg_per_m3,Final dry biomass concentration,kg dry biomass / m3 broth,,,,,TODO
+fermentation_time_h,Fermentation time,h,,,,,TODO
+power_per_volume_kw_per_m3,Agitation power input,kW / m3,,,,,TODO
+sterilization_mj_per_m3,Steam energy for sterilizing medium,MJ / m3 medium,,,,,TODO
+heat_mj_per_kg_o2,Metabolic heat per kg oxygen consumed,MJ / kg O2,,,,,TODO
+cooling_cop,Coefficient of performance of cooling,dimensionless,,,,,TODO
+dewatering_kwh_per_m3,Electricity for harvest and dewatering,kWh / m3 broth,,,,,TODO
+solids_after_dewatering,Dry matter fraction after dewatering,kg dry / kg wet,,,,,TODO
+final_dryness,Dry matter fraction of dried product,kg dry / kg product,,,,,TODO
+drying_mj_per_kg_water,Fuel energy per kg water evaporated,MJ / kg water,,,,,TODO
+protein_fraction,Protein content of dry biomass,kg protein / kg dry biomass,,,,,TODO
+boiler_efficiency,Steam boiler efficiency,fraction,,,,,TODO
+ef_electricity,Emission factor electricity,kg CO2e / kWh,,,,,TODO
+ef_fuel,Emission factor fuel (per MJ fuel energy),kg CO2e / MJ,,,,,TODO
+ef_sugar,Emission factor sugar,kg CO2e / kg,,,,,TODO
+ef_nh3,Emission factor ammonia as N source,kg CO2e / kg NH3,,,,,TODO
+ef_salts,Emission factor salts and nutrients,kg CO2e / kg,,,,,TODO

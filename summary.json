@@ -1,0 +1,120 @@
+{
+  "tag": "screening-level",
+  "dummy": false,
+  "n_draws": 5000,
+  "seed": 42,
+  "functional_unit": "1 kg dry biomass, cradle-to-gate",
+  "unit": "kg CO2e per kg",
+  "point_estimate_total": 5.355096417726022,
+  "point_estimate_by_step": {
+    "sugar": 1.76,
+    "nitrogen_source": 0.2188605697151424,
+    "salts": 0.1,
+    "aeration": 0.30802662057044083,
+    "agitation": 0.0,
+    "cooling": 0.31218580555555564,
+    "sterilization": 1.3245835294117647,
+    "dewatering": 0.04872,
+    "drying": 1.2827198924731185
+  },
+  "total_per_kg_dry_biomass": {
+    "median": 5.863814353367749,
+    "p5": 4.787553584270119,
+    "p95": 7.1147558667212225
+  },
+  "total_per_kg_protein": {
+    "median": 13.04562179602321,
+    "p5": 10.19577570103297,
+    "p95": 16.742987316602495
+  },
+  "by_step": {
+    "sugar": {
+      "median": 2.1162455085445036,
+      "p5": 1.5119968213925705,
+      "p95": 3.020508173467434
+    },
+    "nitrogen_source": {
+      "median": 0.22161877600011295,
+      "p5": 0.16280299199878656,
+      "p95": 0.29388653439346923
+    },
+    "salts": {
+      "median": 0.12105185035459048,
+      "p5": 0.053511034380968714,
+      "p95": 0.2304951558042034
+    },
+    "aeration": {
+      "median": 0.35093163409819184,
+      "p5": 0.20922057286171744,
+      "p95": 0.6662690087168487
+    },
+    "agitation": {
+      "median": 0.02597770386689203,
+      "p5": 0.0023001345671554026,
+      "p95": 0.06942123273992794
+    },
+    "cooling": {
+      "median": 0.31810898754308436,
+      "p5": 0.21881728145605314,
+      "p95": 0.47354609572642514
+    },
+    "sterilization": {
+      "median": 1.398924078232591,
+      "p5": 0.771723711526671,
+      "p95": 2.2427681076189634
+    },
+    "dewatering": {
+      "median": 0.052636396532761004,
+      "p5": 0.027326090799726352,
+      "p95": 0.08466894541342383
+    },
+    "drying": {
+      "median": 1.1023652778362911,
+      "p5": 0.7467521061484701,
+      "p95": 1.5540651663662253
+    }
+  },
+  "sensitivity_top": [
+    {
+      "parameter": "sterilization_mj_per_m3",
+      "delta_low": -0.7972611764705881,
+      "delta_high": 1.3245835294117647
+    },
+    {
+      "parameter": "ef_sugar",
+      "delta_low": -0.5200000000000005,
+      "delta_high": 1.4800000000000004
+    },
+    {
+      "parameter": "solids_after_dewatering",
+      "delta_low": 0.5447166666666661,
+      "delta_high": -0.544716666666667
+    },
+    {
+      "parameter": "drying_mj_per_kg_water",
+      "delta_low": -0.3664913978494626,
+      "delta_high": 0.28795752688172005
+    },
+    {
+      "parameter": "yield_xs",
+      "delta_low": 0.4400000000000004,
+      "delta_high": -0.16000000000000014
+    },
+    {
+      "parameter": "y_xo",
+      "delta_low": -0.16109413665610361,
+      "delta_high": 0.4268994621386728
+    },
+    {
+      "parameter": "o2_utilization",
+      "delta_low": 0.46203993085566086,
+      "delta_high": -0.11550998271391588
+    },
+    {
+      "parameter": "titer_kg_per_m3",
+      "delta_low": 0.34332588235294104,
+      "delta_high": -0.22888392156862736
+    }
+  ],
+  "note": "Per-step percentiles are not additive. Inputs sampled independently."
+}

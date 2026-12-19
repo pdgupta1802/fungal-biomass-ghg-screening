@@ -1,0 +1,24 @@
+name,description,unit,low,mode,high,source,status
+yield_xs,Biomass yield on sugar,kg dry biomass / kg sugar,0.4,0.5,0.55,Mode: Moore 21st Century Guidebook to Fungi ch 17.11 (Y about 0.5 on glucose); range is own assumption,ASSUMPTION
+n_fraction,Nitrogen content of dry biomass,kg N / kg dry biomass,0.056,0.075,0.1,Own calc: protein/6.25 for 35-55 pct protein plus some RNA nitrogen,ASSUMPTION
+salts_kg_per_kg,Salts and trace nutrients,kg / kg dry biomass,0.05,0.1,0.2,No source found; wide range; replace with medium recipe from a mycoprotein TEA,ASSUMPTION
+y_xo,Oxygen demand,kg O2 / kg dry biomass,0.57,0.77,1.3,Own elemental balance CH1.8O0.5N0.2 on glucose with NH3 at yields 0.55/0.50/0.40 g per g,ASSUMPTION
+o2_utilization,Fraction of supplied oxygen consumed,fraction,0.1,0.25,0.4,Range 10-40 pct production-scale oxygen transfer efficiency from US patent 11326139; mode is midpoint,ASSUMPTION
+air_compression_kwh_per_kg,Electricity for air compression,kWh / kg air,0.04,0.057,0.078,Own calc adiabatic air compression to 4 bar (30 m loop; low is ideal) and 6 bar (50 m) at 70 pct efficiency; loop heights from Moore ch 17.18 and Almeida Benalcazar 2025,ASSUMPTION
+titer_kg_per_m3,Final dry biomass concentration,kg dry biomass / m3 broth,10,12.5,15,Broth about 1.5 pct w/v solids in Quorn process (White Rose eprint 197030) and about 10 g per L in US patent 10655155,ASSUMPTION
+fermentation_time_h,Fermentation time,h,5.0,5.6,5.9,Residence time = 1/D with D 0.17-0.20 per h (Wiebe 2004 Mycologist 18; Moore ch 17.18),SOURCED
+power_per_volume_kw_per_m3,Agitation power input,kW / m3,0,0,0.5,Airlift reference system has no mechanical agitation; high value is allowance for pumps,ASSUMPTION
+sterilization_mj_per_m3,Steam energy for sterilizing medium,MJ / m3 medium,84,211,422,Own calc: 4.18 MJ per m3 per K x 101 K (20 to 121 C) = 422 with no heat recovery; 211 at 50 pct and 84 at 80 pct recovery,ASSUMPTION
+heat_mj_per_kg_o2,Metabolic heat per kg oxygen consumed,MJ / kg O2,13.75,14.38,14.69,440 kJ/mol O2 (EPFL calorimetric study 1987); 460 kJ/mol (Cooney et al 1969); 14688 kJ/kg (Huang et al 2008 Chem Biochem Eng Q),SOURCED
+cooling_cop,Coefficient of performance of cooling,dimensionless,3,4,6,Typical chiller range; no source retrieved; replace with a cited value,ASSUMPTION
+dewatering_kwh_per_m3,Electricity for harvest and dewatering,kWh / m3 broth,0.5,1.5,3.0,No source found for decanter energy; wide range,ASSUMPTION
+solids_after_dewatering,Dry matter fraction after dewatering,kg dry / kg wet,0.15,0.2,0.3,About 20 pct w/v solids after centrifugation (White Rose eprint 197030); upper limit about 30 pct (Koza et al 2017); lower bound from water content 60-85 pct in US patent 11470871,SOURCED
+final_dryness,Dry matter fraction of dried product,kg dry / kg product,0.9,0.93,0.95,Low: Koza 2017 product at 10 pct moisture; high: US patent 11432575 biomats 5 pct moisture or less; mode is midpoint,ASSUMPTION
+drying_mj_per_kg_water,Fuel energy per kg water evaporated,MJ / kg water,3.5,4.9,6.0,Direct dryers 4.0-6.0 and indirect 2.8-3.6 MJ per kg (Acta Polytechnica table ojs.cvut.cz); UK spray dryer survey average 4.87 GJ per t (Baker and McKenzie via Misr J Ag Eng 27),SOURCED
+protein_fraction,Protein content of dry biomass,kg protein / kg dry biomass,0.35,0.45,0.55,Mode: mycoprotein typically 45 pct protein by dry weight (PMC6554455); range is own assumption,ASSUMPTION
+boiler_efficiency,Steam boiler efficiency,fraction,0.8,0.85,0.9,Fuel-to-steam 80-85 pct (Atlas Copco steam guide); forced draught 85-90 pct (Energy Safe Victoria GIS 51); DOE tip sheet natural gas 81.7 pct,SOURCED
+ef_electricity,Emission factor electricity,kg CO2e / kWh,0.352,0.406,0.442,UBA Climate Change 16/2026 Table 1: German mix GHG 2025 est 352 g/kWh direct; 406 g/kWh with upstream (2025 prelim); 442 g/kWh with upstream (2023),SOURCED
+ef_fuel,Emission factor fuel (per MJ fuel energy),kg CO2e / MJ,0.0564,0.0667,0.0686,Natural gas combustion CO2 56352 kg per TJ (UBA 16/2026 Table 8); GEG Anlage 9 gives 240 g CO2e per kWh incl upstream; Rhein-Sieg report 247 g per kWh,SOURCED
+ef_sugar,Emission factor sugar,kg CO2e / kg,0.62,0.88,1.62,Garcia Gonzalez and Bjornsson 2022 J Clean Prod 346 (623 kg CO2e per t white sugar); WRAP GFLI beet sugar at plant 0.876 (2018); IANSA Chile beet sugar 1.617 kg CO2e per kg,SOURCED
+ef_nh3,Emission factor ammonia as N source,kg CO2e / kg NH3,1.6,2.4,3.2,Direct CO2 1.6 t per t NH3 (SMR) to 3.2 (coal) per RSC Energy Environ Sci 2025 d5ee05571g; life cycle values are higher; mode is midpoint; replace with ecoinvent or Boyce 2024 Heliyon,ASSUMPTION
+ef_salts,Emission factor salts and nutrients,kg CO2e / kg,0.3,1.0,2.0,No source found; generic mineral nutrient range; replace with value for the salts you assume,ASSUMPTION
